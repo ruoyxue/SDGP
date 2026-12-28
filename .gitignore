@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.ckpt
+*.pt
+*.mdb
+data/
+runs/
+checkpoints/
+.venv/
+.vscode/
+.DS_Store
+.github

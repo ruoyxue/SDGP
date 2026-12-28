@@ -1,0 +1,10 @@
+torch>=2.1
+pytorch-lightning==2.5.1
+numpy>=1.24,<2
+opencv-python-headless>=4.8,<4.12
+sentencepiece>=0.1.99
+lmdb>=1.4
+PyYAML>=6
+tqdm>=4.65
+PyTurboJPEG==1.7.3
+omegaconf==2.3.0

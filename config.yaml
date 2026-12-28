@@ -1,0 +1,24 @@
+# Shared by Spanish and French. Paths are relative to the project root.
+data_root: data
+pretrained: checkpoints/base_vox_iter5.pt
+output: runs
+
+seed: 42
+workers: 4
+train_frames: 3800  # Split equally across two domains, per GPU.
+mask_axis: batch    # Original experiment. Use time for temporal masking.
+
+epochs: 15
+warmup: 5
+lr: 0.0005
+final_lr_scale: 0.05
+weight_decay: 0.03
+betas: [0.9, 0.98]
+eps: 1.0e-9
+clip: 5.0
+k: 0.01
+
+decode:
+  beam: 20
+  ctc_weight: 0.1
+  tta: true

@@ -80,7 +80,7 @@ class SDGP(pl.LightningModule):
         self.stats = torch.zeros(6, device=self.device, dtype=torch.float64)
 
     def prepare(self, batch, training=False):
-        batch["video"] = transform_video(batch["video"], self.lang, training, self.cfg["mask_axis"])
+        batch["video"] = transform_video(batch["video"], self.lang, training, batch["lengths"])
         return batch
 
     def training_step(self, batch, batch_idx):

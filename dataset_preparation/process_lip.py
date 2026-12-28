@@ -53,10 +53,12 @@ class Detector:
             batch = frames[start:start + self.batch_size]
             if boxes is not None:
                 faces = boxes[start:start + len(batch)]
-            elif self.batch_face:
-                faces = self.face(batch, rgb=False)
             else:
-                faces = [self.face(frame, rgb=False) for frame in batch]
+                bgr = np.ascontiguousarray(batch[..., ::-1])
+                if self.batch_face:
+                    faces = self.face(bgr, rgb=False)
+                else:
+                    faces = [self.face(frame, rgb=False) for frame in bgr]
 
             indices, selected = [], []
             for i, candidates in enumerate(faces):

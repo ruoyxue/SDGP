@@ -1,7 +1,6 @@
 """Video-only LMDB input and frame-budget batching for the two source domains."""
 
 import pickle
-import random
 from pathlib import Path
 
 import cv2
@@ -54,7 +53,29 @@ def collate(samples):
     }
 
 
-def transform_video(video, language, training, mask_axis="batch"):
+def time_mask(video, lengths=None, window=10, stride=25):
+    """Mask random spans within each clip, never exceeding window/stride."""
+    clips = video.unsqueeze(0) if video.ndim == 4 else video
+    batch, frames = clips.shape[:2]
+    if lengths is None:
+        lengths = torch.full((batch,), frames, device=video.device)
+    lengths = torch.as_tensor(lengths, device=video.device).reshape(batch, 1)
+
+    # One draw per started stride. Limit the total even for very short clips.
+    offsets = torch.arange(0, frames, stride, device=video.device)
+    widths = torch.randint(window, (batch, len(offsets)), device=video.device)
+    widths = widths * (offsets < lengths)
+    budget = lengths * window // stride
+    ends = torch.minimum(widths.cumsum(1), budget)
+    widths = torch.diff(ends, prepend=torch.zeros_like(lengths))
+
+    starts = (torch.rand_like(widths, dtype=torch.float32) * (lengths - widths + 1)).long()
+    t = torch.arange(frames, device=video.device)
+    mask = ((t >= starts[..., None]) & (t < (starts + widths)[..., None])).any(dim=1)
+    clips.masked_fill_(mask[:, :, None, None, None], 0)
+
+
+def transform_video(video, language, training, lengths=None):
     """Transform a padded [B, T, 1, H, W] batch on its current device."""
     h, w = video.shape[-2:]
     if training:
@@ -67,16 +88,7 @@ def transform_video(video, language, training, mask_axis="batch"):
 
     video = video[..., top : top + 88, left : left + 88].float()
     if training:
-        # The original experiments masked dimension 0 after collation (clips).
-        # Select "time" to mask frame intervals instead.
-        if mask_axis not in ("batch", "time"):
-            raise ValueError("mask_axis must be 'batch' or 'time'")
-        view = video if mask_axis == "batch" else video.transpose(0, 1)
-        length = len(view)
-        for offset, width in torch.randint(10, ((length + 24) // 25, 2)).tolist():
-            if 0 < offset < length:
-                start = random.randrange(length - offset)
-                view[start : start + width] = 0
+        time_mask(video, lengths)
 
     mean, std = NORMALIZATION[language]
     return video.div_(255).sub_(mean).div_(std)

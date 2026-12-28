@@ -32,7 +32,7 @@ lang=es  # or fr
 python -m priors.generate --lang $lang --train data/muavic-avspeech/$lang/train --output data/muavic-avspeech/$lang
 ```
 
-## Train and inference
+## Training and inference
 
 Train the Spanish (es) or the French (fr) model using the following code:
 ```bash
@@ -55,8 +55,4 @@ Speakers and rights holders with privacy concerns may contact ruoyao.xue@whu.edu
 
 ## Acknowledgments
 
-AV-HuBERT is licensed under the AV-HuBERT license, Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-
-See [AV-HuBERT](licenses/AV-HuBERT.txt) for use restrictions. The decoder and CTC prefix
-search adapt [ESPnet](https://github.com/espnet/espnet) components under the
-[Apache License 2.0](licenses/ESPnet.txt).
+We thank the authors of [AV-HuBERT](https://github.com/facebookresearch/av_hubert) and [ESPnet](https://github.com/espnet/espnet) for sharing their code. Our visual encoder builds on AV-HuBERT, and our decoder and CTC prefix search are adapted from ESPnet. The original code retains its respective copyright notices and licenses.

@@ -6,7 +6,6 @@ output: runs
 seed: 42
 workers: 4
 train_frames: 3800  # Split equally across two domains, per GPU.
-mask_axis: batch    # Original experiment. Use time for temporal masking.
 
 epochs: 15
 warmup: 5

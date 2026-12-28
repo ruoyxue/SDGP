@@ -76,13 +76,17 @@ class Decoder(nn.Module):
         freq = torch.arange(0, width, 2) * (-math.log(10000) / width)
         self.register_buffer("frequencies", freq.exp(), persistent=False)
 
-    def forward(self, tokens, memory, valid):
+    def embed_tokens(self, tokens):
         length = tokens.size(1)
         positions = torch.arange(length, device=tokens.device)
         angles = positions[:, None] * self.frequencies
         encoding = torch.stack((angles.sin(), angles.cos()), dim=-1).flatten(1)
         x = self.embed(tokens)
-        x = self.dropout(x * math.sqrt(x.size(-1)) + encoding)
+        return self.dropout(x * math.sqrt(x.size(-1)) + encoding)
+
+    def forward(self, tokens, memory, valid):
+        x = self.embed_tokens(tokens)
+        positions = torch.arange(tokens.size(1), device=tokens.device)
         causal = positions[:, None] >= positions
         for layer in self.decoders:
             x = layer(x, causal, memory, valid[:, None, None, :])

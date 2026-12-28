@@ -10,7 +10,7 @@ class Vocabulary:
         if lang not in ("es", "fr"):
             raise ValueError("Expected language 'es' or 'fr'.")
 
-        prefix = Path(__file__).parent / "tokenizer" / lang / f"subword_{lang}"
+        prefix = Path(__file__).parent / lang / f"subword_{lang}"
         self.spm = spm.SentencePieceProcessor(model_file=str(prefix.with_suffix(".model")))
         lines = prefix.with_suffix(".txt").read_text(encoding="utf-8").splitlines()
         self.ids = {piece: int(index) for piece, index in map(str.split, lines)}

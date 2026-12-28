@@ -12,6 +12,9 @@ class CTC(nn.Module):
         self.ctc_lo = nn.Linear(width, vocab_size)
         self.loss = nn.CTCLoss(reduction="sum", zero_infinity=True)
 
+    def log_softmax(self, features):
+        return self.ctc_lo(features).log_softmax(dim=-1)
+
     def forward(self, features, lengths, labels):
         logits = self.ctc_lo(self.dropout(features)).transpose(0, 1)
         valid = labels != -1

@@ -16,7 +16,7 @@ from turbojpeg import TurboJPEG
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vocab import Vocabulary
+from tokenizer.vocab import Vocabulary
 
 
 def normalize(text):

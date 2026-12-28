@@ -12,11 +12,11 @@ from pytorch_lightning.callbacks import ModelCheckpoint
 from pytorch_lightning.strategies import DDPStrategy, SingleDeviceStrategy
 from pytorch_lightning.utilities.combined_loader import CombinedLoader
 
-from data import make_loaders, set_epoch, transform_video
-from decode import recognize
+from datasets.loader import make_loaders, set_epoch, transform_video
+from decoding.joint import recognize
 from model.avhubert import AVHubert
-from sdgp import episode, project_gradients
-from vocab import Vocabulary
+from training.sdgp import episode, project_gradients
+from tokenizer.vocab import Vocabulary
 
 
 def learning_rate(epoch, config):

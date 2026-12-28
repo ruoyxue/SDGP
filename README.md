@@ -29,7 +29,7 @@ Generate the dependency tables from training clips of at most 500 frames.
 
 ```bash
 lang=es  # or fr
-python priors.py --lang $lang --train data/muavic-avspeech/$lang/train --output data/muavic-avspeech/$lang
+python -m priors.generate --lang $lang --train data/muavic-avspeech/$lang/train --output data/muavic-avspeech/$lang
 ```
 
 ## Train and inference
@@ -44,6 +44,14 @@ Inference after training:
 ```bash
 CUDA_VISIBLE_DEVICES=0 python main.py --lang es --mode test --checkpoint runs/es/last.ckpt
 ```
+
+## LipWild-G7 Access
+
+LipWild-G7 is a Chinese lip-reading dataset covering seven genres. Access is limited to non-commercial academic research at universities and research institutes.
+
+Please complete the [Dataset Release Agreement](LipWild-G7-Agreement.pdf) and email the signed PDF from your institutional email address to `ruoyao.xue@whu.edu.cn` with the subject **LipWild-G7 access request**. Approved applicants will receive a private download link by email.
+
+Speakers and rights holders with privacy concerns may contact ruoyao.xue@whu.edu.cn to request the removal of their respective data.
 
 ## Acknowledgments
 

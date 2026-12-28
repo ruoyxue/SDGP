@@ -9,7 +9,7 @@ from pathlib import Path
 
 import lmdb
 
-from vocab import Vocabulary
+from tokenizer.vocab import Vocabulary
 
 
 MAX_FRAMES = 500

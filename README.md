@@ -17,8 +17,8 @@ Save it as `checkpoints/base_vox_iter5.pt`.
 
 | MODEL | WER (%) | URL |
 | --- | --- | --- |
-| AV-HuBERT Base + SDGP (Spanish) | 54.3 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/1Vp_oUq_dOei5hfNl0qPrGw?pwd=uin4) (key: `uin4`) |
-| AV-HuBERT Base + SDGP (French) | 53.1 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/1nxNHEcaimCBXDAmSIHtawA?pwd=pmdt) (key: `pmdt`) |
+| AV-HuBERT Base + SDGP (Spanish) | 53.2 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/181HDyHC-VNGGymXFWq31kQ?pwd=dr7p) (key: `dr7p`) |
+| AV-HuBERT Base + SDGP (French) | 51.5 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/1D2TpqNztkNpcBO4XOX-cAw?pwd=t1vu) (key: `t1vu`) |
 
 ## Prepare the data
 

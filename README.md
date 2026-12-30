@@ -15,7 +15,9 @@ Save it as `checkpoints/base_vox_iter5.pt`.
 
 ## Checkpoints
 
-| MODEL | WER (%) | URL |
+We fine-tuned AV-HuBERT Base with SDGP separately for Spanish and French. Each model used the MuAViC and AVSpeech training splits in its own language. We evaluated the final checkpoint on the corresponding ViSpeR-Wild test split.
+
+| MODEL | TARGET WER (%) | URL |
 | --- | --- | --- |
 | AV-HuBERT Base + SDGP (Spanish) | 53.2 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/181HDyHC-VNGGymXFWq31kQ?pwd=dr7p) (key: `dr7p`) |
 | AV-HuBERT Base + SDGP (French) | 51.5 (ViSpeR-Wild) | [BaiduNetdisk](https://pan.baidu.com/s/1D2TpqNztkNpcBO4XOX-cAw?pwd=t1vu) (key: `t1vu`) |
